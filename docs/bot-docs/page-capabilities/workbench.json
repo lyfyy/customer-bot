@@ -1,0 +1,191 @@
+{
+  "siteId": "ai-studio-chat",
+  "pageId": "workbench",
+  "title": "工作台",
+  "route": "/workbench",
+  "routeParams": "?id={projectId}",
+  "goal": "三栏协作完成项目：左侧执行策略、中间编辑表单内容、右侧与小豹助手对话",
+  "businessFlow": "项目列表 → 工作台（核心操作区）→ 导出文档 / 完稿同步",
+  "roles": ["all"],
+  "layout": {
+    "left": "SideBar - 策略列表与执行进度",
+    "center": "ThePage - 动态表单（项目主内容）",
+    "right": "Chat - 与小豹助手对话"
+  },
+  "sections": [
+    {
+      "sectionId": "sidebar",
+      "title": "左侧栏（策略区）",
+      "goal": "查看策略完成进度，逐个或批量执行 AI 策略，查看历史执行日志",
+      "actions": [
+        {
+          "actionId": "runStrategy",
+          "label": "执行策略",
+          "description": "点击策略卡片上的执行图标，触发该策略的 AI 执行。AI 会自动填充中间表单对应字段",
+          "riskLevel": "L3",
+          "params": [
+            { "key": "strategyId", "label": "策略", "type": "string", "required": true, "description": "从策略列表中选择要执行的策略" }
+          ],
+          "confirmTemplate": null,
+          "successNext": "策略执行中，左侧卡片显示执行状态，完成后中间表单字段自动更新",
+          "notes": ["当前策略正在执行时不能重复触发", "同时最多执行 5 个策略"]
+        },
+        {
+          "actionId": "runAllStrategies",
+          "label": "批量执行所有可执行策略",
+          "description": "点击「全部执行」按钮，批量触发所有未完成且可执行的策略",
+          "riskLevel": "L4",
+          "params": [],
+          "confirmTemplate": "即将批量执行所有可执行的未完成策略，AI 将自动填充表单内容。确认执行？",
+          "successNext": "所有策略依次/并行执行，表单内容陆续更新"
+        },
+        {
+          "actionId": "viewStrategyLog",
+          "label": "查看策略执行日志",
+          "description": "点击策略卡片，打开该策略的历史执行日志弹窗",
+          "riskLevel": "L1",
+          "params": [],
+          "confirmTemplate": null,
+          "successNext": "弹窗展示思考过程、结果、输入输出、引用等"
+        },
+        {
+          "actionId": "importStrategyResult",
+          "label": "导入策略结果到表单",
+          "description": "在策略执行日志弹窗中，点击「导入至ThePage」将结果写入中间表单",
+          "riskLevel": "L3",
+          "params": [],
+          "confirmTemplate": null,
+          "successNext": "对应字段内容更新到表单"
+        }
+      ]
+    },
+    {
+      "sectionId": "form",
+      "title": "中间区（动态表单）",
+      "goal": "编辑、查看、导出项目的结构化内容，内容由 JSON Schema 动态驱动",
+      "fieldTypes": [
+        { "widget": "text",         "label": "文本",     "description": "普通文本，可折叠多行编辑" },
+        { "widget": "number",       "label": "数字",     "description": "数字输入框，填写时请填写数字" },
+        { "widget": "date",         "label": "日期",     "description": "日期选择器" },
+        { "widget": "range-picker", "label": "日期范围",  "description": "开始日期 ~ 结束日期" },
+        { "widget": "upload",       "label": "文件/图片上传", "description": "上传附件到 OSS" },
+        { "widget": "dynamic-tags", "label": "动态标签",  "description": "逐个添加标签，可删除" },
+        { "widget": "staff",        "label": "人员选择",  "description": "选择内部人员" },
+        { "widget": "enum",         "label": "下拉选择",  "description": "从预设选项中选择" },
+        { "widget": "array",        "label": "文本列表",  "description": "多行文本数组" }
+      ],
+      "fieldOperations": [
+        { "op": "改写",   "description": "点击字段旁的「改写」按钮，AI 根据已有内容重新生成该字段" },
+        { "op": "撤销",   "description": "撤销最近一次修改，最多支持 50 步" },
+        { "op": "还原",   "description": "还原被撤销的修改" },
+        { "op": "清空",   "description": "清空该字段的内容" },
+        { "op": "置信度", "description": "标记字段内容的可信程度：low（低）/ middle（中）/ above（高）。置信后字段内容不可直接修改，需先取消置信" },
+        { "op": "新增行", "description": "数组类型字段可新增一行" },
+        { "op": "删除行", "description": "数组类型字段可删除某一行" }
+      ],
+      "actions": [
+        {
+          "actionId": "exportDocument",
+          "label": "导出文档",
+          "description": "点击顶部「导出」按钮，生成 Word / PPTX / Excel 等格式的文档下载",
+          "riskLevel": "L2",
+          "params": [],
+          "confirmTemplate": null,
+          "successNext": "系统提示内容缺失项，确认后开始生成并下载文件",
+          "notes": ["导出前系统会提示缺失的必填项，可选择忽略继续导出"]
+        },
+        {
+          "actionId": "completeAndSync",
+          "label": "完稿并同步",
+          "description": "仅「十大品牌推荐」类型项目有此功能。将项目内容完稿并同步到终端展示",
+          "riskLevel": "L4",
+          "params": [],
+          "confirmTemplate": "即将完稿并同步项目内容。项目内容存在缺失时建议完善后完稿。确认完稿？",
+          "successNext": "完稿成功，顶部显示绿色「已完稿」标签",
+          "notes": ["所有字段置信度需达标才可完稿", "已完稿项目仍可重新完稿以更新内容"]
+        },
+        {
+          "actionId": "switchView",
+          "label": "切换视图",
+          "description": "顶部切换「文档视图」（word样式）和「数据视图」（JSON格式）",
+          "riskLevel": "L1",
+          "params": [],
+          "confirmTemplate": null,
+          "successNext": "表单以不同样式展示，内容相同"
+        },
+        {
+          "actionId": "filterFields",
+          "label": "筛选字段",
+          "description": "顶部标签筛选：显示「输入字段」/ 「输出字段」/ 「错误项」",
+          "riskLevel": "L1",
+          "params": [],
+          "confirmTemplate": null,
+          "successNext": "表单只显示符合条件的字段"
+        }
+      ]
+    },
+    {
+      "sectionId": "chat",
+      "title": "右侧（小豹助手对话区）",
+      "goal": "通过自然语言与小豹助手对话，驱动 AI 填充表单、执行策略、回答问题",
+      "actions": [
+        {
+          "actionId": "sendMessage",
+          "label": "发送消息",
+          "description": "在输入框输入指令，按 Enter 发送。支持附带文件附件（+按钮）",
+          "riskLevel": "L1",
+          "params": [
+            { "key": "text", "label": "消息内容", "type": "string", "required": true },
+            { "key": "files", "label": "附件", "type": "file", "required": false, "description": "最多 3 个文件，单个最大 30MB" }
+          ],
+          "confirmTemplate": null,
+          "successNext": "小豹助手流式回复，如涉及表单字段则自动更新表单",
+          "notes": [
+            "换行：Ctrl+Enter 或 Shift+Enter",
+            "附件支持格式：TXT MD PDF HTML XLSX XLS DOCX CSV EML MSG PPTX XML EPUB DOC PPT JPG JPEG PNG GIF WEBP SVG",
+            "助手执行中不可再次发送消息"
+          ]
+        },
+        {
+          "actionId": "stopAssistant",
+          "label": "停止助手执行",
+          "description": "点击红色停止按钮，中断小豹助手当前的执行",
+          "riskLevel": "L2",
+          "params": [],
+          "confirmTemplate": null,
+          "successNext": "助手停止输出，已生成的内容保留"
+        }
+      ]
+    }
+  ],
+  "commonErrors": [
+    { "error": "请输入您的指令！", "cause": "发送了空消息", "solution": "请在输入框中输入内容后再发送" },
+    { "error": "系统繁忙，请稍候！", "cause": "当前 SSE 连接数已达上限（5个）", "solution": "请等待当前正在执行的策略完成后再操作" },
+    { "error": "对话最多支持3个文件", "cause": "单次对话附件超过3个", "solution": "单次发送最多附带 3 个文件" },
+    { "error": "文件大小超过限制，最大允许上传 30 MB", "cause": "单个文件超过 30MB", "solution": "请上传小于 30MB 的文件" },
+    { "error": "小豹助手正在工作中，请稍侯...", "cause": "重复触发助手", "solution": "请等待当前助手执行完毕" },
+    { "error": "当前策略已在执行", "cause": "重复触发同一策略", "solution": "该策略正在执行中，请等待完成" },
+    { "error": "已经置信的内容不能修改", "cause": "尝试编辑已标记高置信度的字段", "solution": "请先点击字段旁的置信度标记，取消置信后再编辑" },
+    { "error": "置信未达标，暂不可完稿", "cause": "部分字段置信度不足", "solution": "请先将所有必要字段置信度提升到达标水平" },
+    { "error": "行数最多不超过N条", "cause": "数组字段超过最大行数限制", "solution": "当前字段最多允许 N 行，请删除多余行" },
+    { "error": "未找到该项目信息", "cause": "URL 中项目ID不存在或无权限", "solution": "请返回项目列表重新选择项目" }
+  ],
+  "faq": [
+    "工作台的三个区域分别是做什么的？",
+    "怎么让小豹助手帮我填写表单？",
+    "怎么执行一个策略？",
+    "策略执行完之后内容在哪里看？",
+    "如何导出项目文档？",
+    "什么叫置信？怎么设置置信度？",
+    "已置信的字段为什么不能编辑？",
+    "怎么上传附件给小豹助手？",
+    "表单里的「改写」按钮是做什么的？",
+    "怎么撤销刚才的修改？",
+    "「完稿并同步」是什么意思？什么情况下可以完稿？",
+    "完稿后还能修改吗？",
+    "导出时提示内容缺失怎么处理？",
+    "为什么发不了消息？",
+    "策略执行失败怎么办？"
+  ],
+  "status": "approved"
+}

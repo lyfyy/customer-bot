@@ -1,0 +1,48 @@
+{
+  "name": "bot-service",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prebuild": "rimraf dist",
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "seed:capabilities": "ts-node -r tsconfig-paths/register ./src/scripts/seed-capabilities.ts",
+    "seed:knowledge": "ts-node -r tsconfig-paths/register ./src/scripts/seed-knowledge.ts"
+  },
+  "dependencies": {
+    "@bot/shared": "workspace:*",
+    "@nestjs/common": "^10.0.0",
+    "@nestjs/core": "^10.0.0",
+    "@nestjs/mongoose": "^10.0.0",
+    "@nestjs/jwt": "^10.0.0",
+    "@nestjs/passport": "^10.0.0",
+    "@nestjs/platform-express": "^10.0.0",
+    "passport": "^0.6.0",
+    "passport-jwt": "^4.0.1",
+    "mongoose": "^8.0.0",
+    "ioredis": "^5.6.0",
+    "openai": "^4.20.0",
+    "nanoid": "^3.3.6",
+    "bcryptjs": "^2.4.3",
+    "rxjs": "^7.8.0",
+    "reflect-metadata": "^0.1.13",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.0"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.0.0",
+    "@nestjs/schematics": "^10.0.0",
+    "@nestjs/testing": "^10.0.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.0.0",
+    "@types/passport-jwt": "^3.0.13",
+    "rimraf": "^5.0.0",
+    "ts-node": "^10.9.1",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.0.0"
+  }
+}

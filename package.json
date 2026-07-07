@@ -1,0 +1,12 @@
+{
+  "name": "customer-bot",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build:shared": "pnpm --filter @bot/shared run build",
+    "service:dev": "pnpm --filter bot-service run start:dev",
+    "service:build": "pnpm --filter bot-service run build",
+    "sdk:build": "pnpm --filter @frost/bot-sdk run build",
+    "admin:dev": "pnpm --filter bot-admin run dev"
+  }
+}

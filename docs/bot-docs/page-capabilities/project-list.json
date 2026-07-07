@@ -1,0 +1,88 @@
+{
+  "siteId": "ai-studio-chat",
+  "pageId": "project-list",
+  "title": "项目列表",
+  "route": "/project",
+  "goal": "浏览、筛选、创建项目；点击项目卡片进入工作台",
+  "businessFlow": "项目列表 → 工作台",
+  "roles": ["all"],
+  "requiredFields": [],
+  "filters": [
+    { "key": "keyword",  "label": "关键词",   "type": "string",  "description": "搜索项目名称" },
+    { "key": "type",     "label": "项目类型",  "type": "enum",    "options": ["十大品牌推荐", "项目提案", "市场地位研究", "词条"] },
+    { "key": "status",   "label": "状态",      "type": "enum",    "options": ["未开始", "执行中", "已完成"] },
+    { "key": "isMySelf", "label": "只看我的",  "type": "boolean", "description": "仅显示自己负责的项目" }
+  ],
+  "actions": [
+    {
+      "actionId": "openCreateProjectModal",
+      "label": "创建项目",
+      "description": "点击「创建项目」按钮，弹出创建项目弹窗",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "name",        "label": "项目名",   "type": "string",  "required": true,  "description": "项目名称，不能与已有项目重名" },
+        { "key": "type",        "label": "项目类型", "type": "enum",    "required": true,  "options": ["十大品牌推荐", "项目提案", "市场地位研究", "词条"], "description": "创建后不可修改" },
+        { "key": "description", "label": "项目描述", "type": "string",  "required": true },
+        { "key": "owners",      "label": "负责人",   "type": "staff",   "required": true,  "description": "默认为当前登录用户，可多选" },
+        { "key": "wikis",       "label": "参考报告", "type": "array",   "required": false, "description": "仅「十大品牌推荐」类型需要填写" },
+        { "key": "meta.position", "label": "拟定地位", "type": "enum", "required": false, "options": ["第一", "领先", "首创者", "首倡者"], "description": "仅「市场地位研究」需要填写" },
+        { "key": "meta.area",   "label": "调研区域", "type": "enum",   "required": false, "options": ["全球", "亚洲", "中国内地"], "description": "仅「市场地位研究」需要填写" },
+        { "key": "coreReport",  "label": "核心报告", "type": "file",   "required": false, "description": "仅「市场地位研究」新建时需要上传" },
+        { "key": "meta.industry", "label": "行业名", "type": "string", "required": false, "description": "仅「词条」类型需要填写，行业名全局唯一" }
+      ],
+      "confirmTemplate": "即将创建项目「{{name}}」，类型为「{{type}}」，负责人为「{{owners}}」。确认创建？",
+      "successNext": "创建成功后自动跳转到该项目的工作台"
+    },
+    {
+      "actionId": "openProject",
+      "label": "进入工作台",
+      "description": "点击项目卡片，进入该项目的工作台",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "projectId", "label": "项目ID", "type": "string", "required": true }
+      ],
+      "confirmTemplate": null,
+      "successNext": "跳转到 /workbench?id={projectId}"
+    },
+    {
+      "actionId": "deleteProject",
+      "label": "删除项目",
+      "description": "删除项目，不可恢复",
+      "riskLevel": "L5",
+      "params": [
+        { "key": "projectId", "label": "项目ID", "type": "string", "required": true }
+      ],
+      "confirmTemplate": "即将删除项目，项目下所有相关信息将被同步删除，不可恢复。确认删除？",
+      "successNext": "删除后刷新项目列表"
+    },
+    {
+      "actionId": "completeProject",
+      "label": "完成项目",
+      "description": "将项目置为完成状态，完成后内容锁定不可再修改",
+      "riskLevel": "L4",
+      "params": [
+        { "key": "projectId", "label": "项目ID", "type": "string", "required": true }
+      ],
+      "confirmTemplate": "即将将项目置为完成状态。置为完成后，会锁定当前内容不可修改。确认？",
+      "successNext": "项目状态变为已完成，工作台进入只读模式"
+    }
+  ],
+  "commonErrors": [
+    "项目名称已存在，请换一个名称",
+    "词条名已存在，请选择其他词条",
+    "行业名已存在，请重新输入",
+    "请选择负责人",
+    "请上传核心报告",
+    "不符合上传要求"
+  ],
+  "faq": [
+    "怎么创建一个新项目？",
+    "项目类型有哪些？各有什么区别？",
+    "项目类型创建后可以修改吗？",
+    "怎么筛选只看自己负责的项目？",
+    "怎么删除项目？",
+    "项目完成后还能修改吗？",
+    "什么是案例项目？"
+  ],
+  "status": "approved"
+}

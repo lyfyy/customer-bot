@@ -1,0 +1,88 @@
+{
+  "siteId": "ai-studio-chat",
+  "pageId": "strategy-config",
+  "title": "策略配置",
+  "route": "/strategy-config",
+  "goal": "管理 AI 策略工作流配置，支持创建、编辑、运行、删除策略",
+  "businessFlow": "策略配置 → 策略编辑器（可视化编辑）→ 执行记录（查看运行结果）",
+  "roles": ["RD"],
+  "note": "此页面仅 RD 身份可访问，普通用户看不到此菜单",
+  "actions": [
+    {
+      "actionId": "createStrategy",
+      "label": "新建策略（JSON）",
+      "description": "点击「JSON新增」，在 JSON 编辑器中输入策略配置创建新策略",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "key",     "label": "策略 Key",  "type": "string", "required": true, "description": "策略唯一标识，创建后不可修改" },
+        { "key": "version", "label": "版本号",    "type": "string", "required": true, "description": "如 1.0.0" },
+        { "key": "config",  "label": "JSON 配置体", "type": "object", "required": true, "description": "包含 meta、env、nodes、executionFlow 等字段" }
+      ],
+      "confirmTemplate": null,
+      "successNext": "策略创建成功，出现在列表中"
+    },
+    {
+      "actionId": "editStrategyJson",
+      "label": "编辑策略 JSON",
+      "description": "点击策略行「更多 → JSON编辑」，在编辑器中修改策略配置",
+      "riskLevel": "L3",
+      "params": [],
+      "confirmTemplate": null,
+      "successNext": "策略配置保存成功"
+    },
+    {
+      "actionId": "openStrategyEditor",
+      "label": "打开可视化策略编辑器",
+      "description": "点击策略行的流程图图标，跳转到策略的可视化节点编辑器",
+      "riskLevel": "L1",
+      "params": [],
+      "confirmTemplate": null,
+      "successNext": "跳转到 /strategy-config/edit/{id}"
+    },
+    {
+      "actionId": "runStrategy",
+      "label": "运行策略",
+      "description": "点击策略行的运行图标，打开运行弹窗，输入参数后执行",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "inputs", "label": "输入参数", "type": "object", "required": true, "description": "由策略 start 节点定义，不同策略参数不同" }
+      ],
+      "confirmTemplate": null,
+      "successNext": "执行中流式显示进度，完成后可在执行记录中查看"
+    },
+    {
+      "actionId": "deleteStrategy",
+      "label": "删除策略",
+      "description": "删除策略配置，需输入完整 Key 确认",
+      "riskLevel": "L5",
+      "params": [
+        { "key": "confirmKey", "label": "确认 Key", "type": "string", "required": true, "description": "需输入完整策略 Key 以确认删除" }
+      ],
+      "confirmTemplate": "删除后将无法恢复！请输入完整策略 Key 「{{key}}」以确认删除。",
+      "successNext": "策略从列表中删除"
+    },
+    {
+      "actionId": "syncFromTest",
+      "label": "从测试环境同步",
+      "description": "将测试环境的所有策略配置同步覆盖到当前环境",
+      "riskLevel": "L5",
+      "params": [],
+      "confirmTemplate": "此操作将从测试环境拉取所有策略配置并覆盖当前环境策略配置，是否继续？",
+      "successNext": "同步成功，提示「新增 X 个，更新 Y 个配置」"
+    }
+  ],
+  "commonErrors": [
+    "请输入 Key",
+    "JSON 格式错误，请修改后重试",
+    "获取策略列表失败",
+    "输入的 Key 不匹配（删除确认时）"
+  ],
+  "faq": [
+    "怎么创建一个新的策略？",
+    "策略配置里的 Key 是什么意思？",
+    "怎么查看策略的可视化流程图？",
+    "怎么运行一个策略？",
+    "从测试环境同步会覆盖现有配置吗？"
+  ],
+  "status": "approved"
+}
