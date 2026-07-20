@@ -1,0 +1,47 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "dept",
+  "title": "部门管理",
+  "route": "/dept",
+  "goal": "浏览和查询各部门信息，包括部门编号、名称、供应商来源、所属公司、组织结构和领导信息",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "filterByCompany",
+      "label": "按公司筛选",
+      "description": "通过「公司」下拉框选择特定公司进行筛选",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "org", "label": "公司", "type": "enum", "required": false, "description": "选择要筛选的公司" }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "filterBySource",
+      "label": "按供应商筛选",
+      "description": "通过「供应商」下拉框选择钉钉/企微/Hr-3 进行筛选",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "source", "label": "供应商", "type": "enum", "required": false, "options": ["钉钉", "企微", "Hr-3"] }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "searchDept",
+      "label": "搜索部门",
+      "description": "在搜索框中输入关键词模糊搜索部门名称等信息",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "keywords", "label": "搜索关键词", "type": "string", "required": false }
+      ],
+      "confirmTemplate": null
+    }
+  ],
+  "commonErrors": [],
+  "faq": [
+    "如何查看某个公司的所有部门",
+    "部门表格里的结构列是什么意思",
+    "如何筛选钉钉来源的部门"
+  ],
+  "status": "approved"
+}

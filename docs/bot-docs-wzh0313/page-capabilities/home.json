@@ -1,0 +1,26 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "home",
+  "title": "首页",
+  "route": "/",
+  "goal": "系统入口页面，展示欢迎信息和导航入口",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "navigateViaMenu",
+      "label": "导航到其他页面",
+      "description": "通过顶部导航栏切换到员工、实习生、部门、应用、OA提供方、联合账号、操作日志、消息日志等页面",
+      "riskLevel": "L1",
+      "params": [],
+      "confirmTemplate": null,
+      "successNext": "进入对应功能页面"
+    }
+  ],
+  "commonErrors": [],
+  "faq": [
+    "这个系统是做什么的",
+    "在哪里管理员工信息",
+    "如何进入实习生管理"
+  ],
+  "status": "approved"
+}

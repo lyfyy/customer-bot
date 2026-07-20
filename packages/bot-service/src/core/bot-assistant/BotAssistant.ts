@@ -3,6 +3,7 @@ import { Model } from 'mongoose'
 import { QWEN, ERole, IPrompt } from '../llm/qwen'
 import { Retriever } from '../rag/retriever'
 import { PageCapabilityDocument } from '../../db/page-capability.schema'
+import { BusinessFlowDocument } from '../../db/business-flow.schema'
 import { EBotSSEType, TBotSSEEvent, EBotIntentType, IBotPageContext } from '@bot/shared'
 import { createQwenOptions, getBailianConfig } from '../../config/bailian.config'
 import {
@@ -22,6 +23,10 @@ import {
   executeRegisteredAction,
 } from './tools/execute-registered-action'
 import {
+  queryBusinessFlowTool,
+  executeQueryBusinessFlow,
+} from './tools/query-business-flow'
+import {
   SYSTEM_PROMPT,
   INTENT_RECOGNITION_PROMPT,
 } from './prompts/system'
@@ -31,6 +36,7 @@ const TOOLS = [
   searchKnowledgeBaseTool,
   diagnoseFormStateTool,
   executeRegisteredActionTool,
+  queryBusinessFlowTool,
 ]
 
 export interface IBotChatInput {
@@ -48,13 +54,16 @@ export class BotAssistant {
 
   private qwen: QWEN
   private pageCapabilityModel: Model<PageCapabilityDocument>
+  private businessFlowModel: Model<BusinessFlowDocument>
   private retriever: Retriever
 
   constructor(
     pageCapabilityModel: Model<PageCapabilityDocument>,
+    businessFlowModel: Model<BusinessFlowDocument>,
     retriever: Retriever,
   ) {
     this.pageCapabilityModel = pageCapabilityModel
+    this.businessFlowModel = businessFlowModel
     this.retriever = retriever
     this.qwen = new QWEN(createQwenOptions())
   }
@@ -121,7 +130,7 @@ export class BotAssistant {
           this.logger.warn(`[${sessionId}] Failed to parse tool args: ${fn.arguments}`)
         }
 
-        this.logger.log(`[${sessionId}] Tool call: ${fn.name}`)
+        this.logger.log(`[${sessionId}] Tool call: ${fn.name}, args: ${fn.arguments}`)
 
         const assistantMsg: IPrompt = {
           role: ERole.ASSISTANT,
@@ -136,6 +145,8 @@ export class BotAssistant {
         } catch (err) {
           toolResult = JSON.stringify({ error: String(err) })
         }
+
+        this.logger.log(`[${sessionId}] Tool result(${fn.name}): ${toolResult.slice(0, 300)}`)
 
         messages.push({
           role: ERole.TOOL,
@@ -202,7 +213,7 @@ export class BotAssistant {
     siteId: string,
     onEvent: (event: TBotSSEEvent) => void,
   ): Promise<string> {
-    const argsWithSite = { siteId, ...args }
+    const argsWithSite = { ...args, siteId }
 
     switch (name) {
       case 'query_page_capability':
@@ -216,6 +227,8 @@ export class BotAssistant {
         return executeDiagnoseFormState(argsWithSite as any, this.pageCapabilityModel)
       case 'execute_registered_action':
         return executeRegisteredAction(argsWithSite as any, this.pageCapabilityModel, onEvent)
+      case 'query_business_flow':
+        return executeQueryBusinessFlow(argsWithSite as any, this.businessFlowModel)
       default:
         return JSON.stringify({ error: `Unknown tool: ${name}` })
     }

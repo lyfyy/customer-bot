@@ -1,0 +1,47 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "log",
+  "title": "操作日志",
+  "route": "/log",
+  "goal": "查看系统操作日志，追踪接口调用记录，支持按关键词、登录人、应用等多维度筛选",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "searchByKeywords",
+      "label": "模糊搜索",
+      "description": "在「模糊搜索」框中输入关键词搜索日志内容",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "keywords", "label": "关键词", "type": "string", "required": false }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "searchByUser",
+      "label": "按登录人查询",
+      "description": "在「登陆人查询」框中输入用户姓名搜索其操作记录",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "userName", "label": "登录人姓名", "type": "string", "required": false }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "filterByApp",
+      "label": "按应用筛选",
+      "description": "通过「app」下拉框选择一个或多个应用，只查看指定应用的日志",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "app", "label": "应用名称", "type": "array", "required": false, "description": "可多选应用" }
+      ],
+      "confirmTemplate": null
+    }
+  ],
+  "commonErrors": [],
+  "faq": [
+    "如何查看某个用户的操作记录",
+    "操作日志记录了哪些信息",
+    "如何筛选特定应用的日志"
+  ],
+  "status": "approved"
+}

@@ -1,0 +1,39 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "union",
+  "title": "联合账号管理",
+  "route": "/union",
+  "goal": "管理联合账号，查看员工/实习生的账号关联关系，支持将联合账号绑定到指定员工",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "searchUnion",
+      "label": "搜索联合账号",
+      "description": "在搜索框中输入关键词搜索姓名、手机号等",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "keywords", "label": "搜索关键词", "type": "string", "required": false }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "bindStaff",
+      "label": "绑定员工",
+      "description": "点击某行的「绑定」按钮，在弹出的对话框中搜索并选择目标员工，保存后完成换绑。注意：被绑定的员工如果已有关联的联合账号，会与原账号双向解除关系",
+      "riskLevel": "L4",
+      "params": [
+        { "key": "staff", "label": "目标员工", "type": "staff", "required": true, "description": "远程搜索并选择员工" }
+      ],
+      "confirmTemplate": "即将将该联合账号绑定到目标员工，如员工原有关联账号将自动解除，确认？",
+      "successNext": "绑定成功，列表刷新",
+      "notes": ["换绑会与原账号双向解除关系", "需留意处理残留信息"]
+    }
+  ],
+  "commonErrors": [],
+  "faq": [
+    "什么是联合账号",
+    "如何将联合账号绑定到员工",
+    "换绑会有什么影响"
+  ],
+  "status": "approved"
+}

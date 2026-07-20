@@ -1,0 +1,51 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "staff",
+  "title": "员工管理",
+  "route": "/staff",
+  "goal": "查询和浏览所有正式员工的基本信息，包括姓名、手机、邮箱、职位、状态、供应商、公司和部门归属",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "filterByDeptId",
+      "label": "按部门ID筛选",
+      "description": "在页面左上角输入数字类型的部门ID，按回车或点击清除按钮触发筛选，筛选出属于该部门的员工",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "deptId", "label": "部门ID", "type": "number", "required": false, "description": "要筛选的部门数字ID" }
+      ],
+      "confirmTemplate": null,
+      "successNext": "表格更新为筛选后的结果"
+    },
+    {
+      "actionId": "searchStaff",
+      "label": "搜索员工",
+      "description": "在页面上方搜索框中输入关键词（姓名/手机/邮箱等），按回车触发模糊搜索",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "keywords", "label": "搜索关键词", "type": "string", "required": false, "description": "模糊匹配员工姓名、手机、邮箱等字段" }
+      ],
+      "confirmTemplate": null,
+      "successNext": "表格更新为搜索结果"
+    },
+    {
+      "actionId": "filterBySource",
+      "label": "按供应商筛选",
+      "description": "在表格「供应商」列的表头筛选菜单中，选择特定供应商类型进行过滤",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "source", "label": "供应商类型", "type": "enum", "required": false, "options": ["钉钉", "企微", "Hr-3"], "description": "选择要筛选的供应商" }
+      ],
+      "confirmTemplate": null,
+      "successNext": "表格只显示该供应商的员工"
+    }
+  ],
+  "commonErrors": [],
+  "faq": [
+    "如何查看某个部门的员工",
+    "怎样搜索特定员工",
+    "员工表格里都有什么信息",
+    "供应商列的数字是什么意思"
+  ],
+  "status": "approved"
+}

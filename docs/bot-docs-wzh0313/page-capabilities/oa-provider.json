@@ -1,0 +1,67 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "oa-provider",
+  "title": "OA提供方管理",
+  "route": "/oa-provider",
+  "goal": "管理OA服务提供方（钉钉/企微/Hr-3）的企业账号信息，包括企业编号、应用编号、密钥等配置",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "searchProvider",
+      "label": "搜索提供方",
+      "description": "在搜索框中输入关键词模糊搜索企业名称或编号",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "keywords", "label": "搜索关键词", "type": "string", "required": false }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "createProvider",
+      "label": "新增提供方",
+      "description": "点击「新增」按钮打开表单弹窗，填写公司名称、供应商类型、企业编号、应用编号、密钥等信息",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "corpName", "label": "公司名称", "type": "string", "required": true },
+        { "key": "source", "label": "供应商", "type": "enum", "required": true, "options": ["钉钉", "企微", "Hr-3"] },
+        { "key": "corpId", "label": "企业编号", "type": "string", "required": true },
+        { "key": "agentId", "label": "应用编号", "type": "string", "required": true }
+      ],
+      "confirmTemplate": "即将新增OA提供方「{{corpName}}」，确认？"
+    },
+    {
+      "actionId": "editProvider",
+      "label": "编辑提供方",
+      "description": "点击表格行打开编辑弹窗，修改提供方配置",
+      "riskLevel": "L3",
+      "params": [],
+      "confirmTemplate": "即将修改提供方配置，确认？"
+    },
+    {
+      "actionId": "deleteProvider",
+      "label": "删除提供方",
+      "description": "勾选表格行，点击「删除」按钮",
+      "riskLevel": "L5",
+      "params": [],
+      "confirmTemplate": "即将删除选中的提供方，此操作不可逆，确认？"
+    },
+    {
+      "actionId": "filterBySource",
+      "label": "按供应商筛选",
+      "description": "在表格「供应商」列表头使用筛选菜单过滤",
+      "riskLevel": "L1",
+      "params": [],
+      "confirmTemplate": null
+    }
+  ],
+  "commonErrors": [
+    { "error": "请选择应用来源", "cause": "未选择供应商类型", "solution": "在下拉框中选择钉钉、企微或Hr-3" },
+    { "error": "请输入公司名称", "cause": "公司名称字段为空", "solution": "填写公司名称" }
+  ],
+  "faq": [
+    "如何添加新的OA提供方",
+    "企业编号在哪里获取",
+    "如何配置钉钉/企微的应用密钥"
+  ],
+  "status": "approved"
+}
