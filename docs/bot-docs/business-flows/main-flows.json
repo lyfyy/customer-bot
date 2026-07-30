@@ -1,168 +1,178 @@
 {
-  "siteId": "ai-studio-chat",
+  "siteId": "wzh0313",
   "flows": [
     {
-      "flowId": "create-and-complete-project",
-      "title": "创建项目并完成报告的完整流程",
-      "description": "从创建项目到最终导出/完稿的标准操作路径",
+      "flowId": "trainee-full-lifecycle",
+      "title": "实习生全生命周期管理",
+      "description": "从新增实习生到最终离职的完整管理流程",
       "roles": ["all"],
       "steps": [
         {
           "step": 1,
-          "pageId": "project-list",
-          "action": "openCreateProjectModal",
-          "title": "创建项目",
-          "detail": "在项目列表页点击「创建项目」，填写项目名、项目类型、描述、负责人等信息后确认",
-          "nextCondition": "确认创建成功"
+          "pageId": "trainee",
+          "action": "createTrainee",
+          "title": "新增实习生",
+          "detail": "点击「新增」按钮，填写姓名、手机号、性别、部门、入职时间等必填信息后保存",
+          "nextCondition": "实习生创建成功，出现在列表中"
         },
         {
           "step": 2,
-          "pageId": "workbench",
-          "action": "auto",
-          "title": "进入工作台",
-          "detail": "创建成功后自动跳转到该项目的工作台",
-          "nextCondition": "进入工作台"
+          "pageId": "trainee",
+          "action": "editTrainee",
+          "title": "完善实习生信息",
+          "detail": "如有需要，点击实习生行打开编辑弹窗，补充邮箱、身份证号、学校专业等信息",
+          "nextCondition": "信息补充完整"
         },
         {
           "step": 3,
-          "pageId": "workbench",
-          "section": "sidebar",
-          "action": "runStrategy",
-          "title": "执行策略填充内容",
-          "detail": "在左侧策略列表中，点击策略卡片上的执行图标，AI 自动填充中间表单对应字段。可单个执行，也可点击「全部执行」批量触发",
-          "nextCondition": "策略执行完成，表单内容已填充"
+          "pageId": "trainee",
+          "action": "uploadAvatar",
+          "title": "上传实习生头像",
+          "detail": "点击行末尾的「上传头像」链接，选择并上传头像图片",
+          "condition": "可选步骤"
         },
         {
           "step": 4,
-          "pageId": "workbench",
-          "section": "chat",
-          "action": "sendMessage",
-          "title": "与小豹助手对话补充内容",
-          "detail": "在右侧对话框与小豹助手交流，可让助手补充、修改、改写表单内容，也可上传参考文件",
-          "nextCondition": "内容填充满意"
+          "pageId": "trainee",
+          "action": "filterByStatus",
+          "title": "日常管理与筛选",
+          "detail": "通过状态下拉框筛选在职/离职实习生，通过搜索框快速定位特定人员",
+          "alternative": "需批量新增时，使用「导入」功能上传 Excel 文件"
         },
         {
           "step": 5,
-          "pageId": "workbench",
-          "section": "form",
-          "action": "setConfidence",
-          "title": "设置字段置信度",
-          "detail": "对每个字段确认内容无误后，点击置信度标记设为「high」。置信后字段锁定，避免被意外修改",
-          "nextCondition": "关键字段均已置信"
-        },
-        {
-          "step": 6,
-          "pageId": "workbench",
-          "section": "form",
-          "action": "exportDocument",
-          "title": "导出文档",
-          "detail": "点击顶部「导出」按钮，选择格式导出 Word / PPTX / Excel 等文件",
-          "nextCondition": "文件下载成功",
-          "alternative": "仅「十大品牌推荐」类型还需执行步骤7"
-        },
-        {
-          "step": 7,
-          "pageId": "workbench",
-          "section": "form",
-          "action": "completeAndSync",
-          "title": "完稿并同步（仅十大品牌推荐）",
-          "detail": "点击顶部云上传图标「完稿并同步」，将内容同步到终端展示。需所有字段置信度达标",
-          "nextCondition": "完稿成功，顶部出现绿色「已完稿」标签",
-          "condition": "仅「十大品牌推荐」类型项目需要此步骤"
+          "pageId": "trainee",
+          "action": "deleteTrainee",
+          "title": "实习生离职处理",
+          "detail": "实习生离职时，先修改离职时间将状态改为离职；如需彻底删除，勾选后点击「删除」",
+          "condition": "谨慎操作，删除不可逆"
         }
       ]
     },
     {
-      "flowId": "use-assistant-to-fill-form",
-      "title": "使用小豹助手填写表单字段",
-      "description": "通过与助手对话，让 AI 自动填充或改写表单内容",
+      "flowId": "batch-import-trainees",
+      "title": "批量导入实习生",
+      "description": "通过 Excel 文件一次性导入多位实习生",
       "roles": ["all"],
       "steps": [
         {
           "step": 1,
-          "pageId": "workbench",
-          "section": "chat",
-          "title": "打开工作台并进入对话区",
-          "detail": "进入目标项目的工作台，右侧即为与小豹助手的对话区"
+          "pageId": "trainee",
+          "action": "importTrainee",
+          "title": "准备 Excel 文件并导入",
+          "detail": "按模板格式准备 Excel（列顺序：姓名、英文名、证件类型、身份证号码、性别、出生日期、入职时间、学历、联系方式、学校专业、身份），点击「导入」按钮",
+          "nextCondition": "文件格式正确"
         },
         {
           "step": 2,
-          "pageId": "workbench",
-          "section": "chat",
-          "action": "sendMessage",
-          "title": "描述需要填写的内容",
-          "detail": "告诉助手你想填写什么，例如：「帮我填写品牌背景部分」「根据以下资料生成市场分析」。可附带参考文件（最多3个，单个≤30MB）"
+          "pageId": "trainee",
+          "title": "选择目标部门",
+          "detail": "在导入弹窗中选择这批实习生所属的部门",
+          "nextCondition": "部门已选择"
         },
         {
           "step": 3,
-          "pageId": "workbench",
-          "section": "chat",
-          "title": "等待助手执行并确认结果",
-          "detail": "助手流式输出回复，如涉及表单字段则中间区域自动更新。如对结果满意可进行置信标记；如不满意可继续告诉助手修改"
+          "pageId": "trainee",
+          "title": "确认上传并检查结果",
+          "detail": "点击「确认」上传，导入完成后查看是否有异常行提示，根据提示修正后重新导入",
+          "nextCondition": "导入完成"
         }
       ]
     },
     {
-      "flowId": "check-export-missing",
-      "title": "导出时处理内容缺失提醒",
-      "description": "导出前系统会提示缺失的字段，了解如何处理",
+      "flowId": "app-onboarding",
+      "title": "新应用接入配置",
+      "description": "为一个新应用完成完整的接入配置",
       "roles": ["all"],
       "steps": [
         {
           "step": 1,
-          "pageId": "workbench",
-          "section": "form",
-          "action": "exportDocument",
-          "title": "点击导出",
-          "detail": "点击顶部「导出」按钮"
+          "pageId": "oa-provider",
+          "action": "createProvider",
+          "title": "注册OA提供方",
+          "detail": "在OA提供方管理中新增企业账号，填写公司名称、选择供应商类型（钉钉/企微/Hr-3）、填入企业编号和应用编号",
+          "nextCondition": "提供方注册成功",
+          "condition": "如果提供方已存在，跳过此步"
         },
         {
           "step": 2,
-          "pageId": "workbench",
-          "title": "查看缺失提醒弹窗",
-          "detail": "系统弹出「内容缺失提醒」，分为：必填项（*）、潜在问题、选填项、AI识别问题。必填项建议补全后再导出"
+          "pageId": "app",
+          "action": "createApp",
+          "title": "创建应用",
+          "detail": "在应用管理中点击「新增」，填写应用名称、选择供应商和组织、填入代理编号和应用密钥",
+          "nextCondition": "应用创建成功"
         },
         {
           "step": 3,
-          "pageId": "workbench",
-          "title": "选择继续或补全",
-          "detail": "可点击「继续导出」忽略缺失直接生成文件，也可关闭弹窗先补全内容再导出"
-        }
-      ]
-    },
-    {
-      "flowId": "rd-strategy-management",
-      "title": "RD 策略管理流程",
-      "description": "RD 人员创建、编辑、测试策略的完整流程",
-      "roles": ["RD"],
-      "steps": [
-        {
-          "step": 1,
-          "pageId": "strategy-config",
-          "action": "createStrategy",
-          "title": "创建策略",
-          "detail": "点击「JSON新增」，输入策略 Key、版本号和完整 JSON 配置"
-        },
-        {
-          "step": 2,
-          "pageId": "strategy-config/edit",
-          "action": "editNodes",
-          "title": "可视化编辑节点",
-          "detail": "点击策略行的流程图图标，在可视化编辑器中增删节点、配置节点参数"
-        },
-        {
-          "step": 3,
-          "pageId": "strategy-config",
-          "action": "runStrategy",
-          "title": "运行测试",
-          "detail": "点击运行图标，输入测试参数，查看执行结果"
+          "pageId": "app",
+          "action": "configureAccessList",
+          "title": "配置访问名单",
+          "detail": "在编辑弹窗中为内部员工和实习生分别设置黑/白名单，并选择适用部门",
+          "condition": "可选，按需配置"
         },
         {
           "step": 4,
-          "pageId": "strategy-record",
-          "action": "viewDetail",
-          "title": "查看执行记录",
-          "detail": "在执行记录页面查看历史运行，排查失败原因"
+          "pageId": "app",
+          "action": "addApprovalCallback",
+          "title": "配置审批回调",
+          "detail": "如应用涉及审批流程，在编辑弹窗中添加审批模板名称、模板号和回调地址 URL",
+          "condition": "仅需要审批功能时配置"
+        }
+      ]
+    },
+    {
+      "flowId": "union-account-binding",
+      "title": "联合账号绑定员工",
+      "description": "将联合账号绑定到指定员工",
+      "roles": ["all"],
+      "steps": [
+        {
+          "step": 1,
+          "pageId": "union",
+          "action": "searchUnion",
+          "title": "查找联合账号",
+          "detail": "在联合账号管理页面，通过搜索框输入姓名或手机号定位目标联合账号",
+          "nextCondition": "找到目标账号"
+        },
+        {
+          "step": 2,
+          "pageId": "union",
+          "action": "bindStaff",
+          "title": "绑定员工",
+          "detail": "点击该行的「绑定」按钮，远程搜索并选择目标员工，确认保存",
+          "nextCondition": "绑定成功"
+        }
+      ]
+    },
+    {
+      "flowId": "troubleshoot-with-logs",
+      "title": "通过日志排查问题",
+      "description": "利用操作日志和消息日志定位系统问题",
+      "roles": ["all"],
+      "steps": [
+        {
+          "step": 1,
+          "pageId": "log",
+          "action": "searchByUser",
+          "title": "查看用户操作日志",
+          "detail": "在操作日志页面，输入登录人姓名查看其操作记录，确认操作是否正常执行",
+          "nextCondition": "定位到相关日志"
+        },
+        {
+          "step": 2,
+          "pageId": "log",
+          "action": "filterByApp",
+          "title": "按应用缩小范围",
+          "detail": "通过应用下拉框选择特定应用，过滤出该应用的日志",
+          "condition": "事件涉及多个应用时使用"
+        },
+        {
+          "step": 3,
+          "pageId": "message-log",
+          "action": "searchMessageLog",
+          "title": "检查消息通知状态",
+          "detail": "在消息日志页面查看消息是否已发送、对方是否已读",
+          "condition": "涉及消息通知问题时"
         }
       ]
     }

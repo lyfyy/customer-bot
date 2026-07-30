@@ -27,6 +27,10 @@ import {
   executeQueryBusinessFlow,
 } from './tools/query-business-flow'
 import {
+  generateTourStepsTool,
+  executeGenerateTourSteps,
+} from './tools/generate-tour-steps'
+import {
   SYSTEM_PROMPT,
   INTENT_RECOGNITION_PROMPT,
 } from './prompts/system'
@@ -37,6 +41,7 @@ const TOOLS = [
   diagnoseFormStateTool,
   executeRegisteredActionTool,
   queryBusinessFlowTool,
+  generateTourStepsTool,
 ]
 
 export interface IBotChatInput {
@@ -82,6 +87,29 @@ export class BotAssistant {
       onEvent({ type: EBotSSEType.TEXT, text: '正在为您转接人工客服，请稍候...' })
       onEvent({ type: EBotSSEType.COMPLETED })
       return
+    }
+
+    // 预检：用户消息包含 Tour 关键词时，直接调 generate_tour_steps
+    const tourKeywords = ['引导', '带我走', '演示', '一步步', '带我过', 'tour', 'guide']
+    const shouldTour = tourKeywords.some((kw) => message.toLowerCase().includes(kw.toLowerCase()))
+    if (shouldTour) {
+      // 清洗掉 tour 关键词，提取纯任务描述
+      const cleanTask = message
+        .replace(/引导我|带我走|演示一下|演示|一步步|带我过一遍|教我|怎么操作|如何操作/g, '')
+        .trim()
+      const tourResult = await executeGenerateTourSteps(
+        { siteId, currentPageId: pageContext?.pageId, taskDescription: cleanTask || message },
+        this.businessFlowModel,
+        onEvent,
+      )
+      const parsed = JSON.parse(tourResult)
+      if (parsed.success) {
+        onEvent({ type: EBotSSEType.TEXT, text: `已启动「${parsed.flowTitle}」引导（共 ${parsed.totalSteps} 步），请在页面上跟随高亮提示操作。` })
+        onEvent({ type: EBotSSEType.COMPLETED })
+        return
+      }
+      // tour 失败则继续走正常 LLM 流程
+      this.logger.warn(`[${sessionId}] Tour pre-check failed: ${tourResult.slice(0, 200)}`)
     }
 
     const contextSummary = this.buildContextSummary(pageContext)
@@ -229,6 +257,8 @@ export class BotAssistant {
         return executeRegisteredAction(argsWithSite as any, this.pageCapabilityModel, onEvent)
       case 'query_business_flow':
         return executeQueryBusinessFlow(argsWithSite as any, this.businessFlowModel)
+      case 'generate_tour_steps':
+        return executeGenerateTourSteps(argsWithSite as any, this.businessFlowModel, onEvent)
       default:
         return JSON.stringify({ error: `Unknown tool: ${name}` })
     }

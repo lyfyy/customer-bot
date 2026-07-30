@@ -309,4 +309,107 @@ export const STYLES = `
 .bot-sdk-send-btn svg { width: 16px; height: 16px; }
 .bot-sdk-send-btn:hover    { background: #3d38c0; }
 .bot-sdk-send-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+/* ── Tour 引导覆盖层 ── */
+.bot-sdk-tour-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 99990;
+  transition: background .25s;
+}
+
+/* Spotlight 高亮孔 */
+.bot-sdk-tour-spotlight {
+  position: fixed;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #4D47DC, 0 0 20px rgba(77,71,220,.25);
+  z-index: 99991;
+  pointer-events: none;
+  transition: all .3s ease;
+}
+.bot-sdk-tour-spotlight.centered {
+  display: none;
+}
+
+/* Tooltip 提示卡 */
+.bot-sdk-tour-tooltip {
+  position: fixed;
+  z-index: 99992;
+  width: 340px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 48px rgba(0,0,0,.25);
+  transition: all .3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+.bot-sdk-tour-tooltip.centered {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%);
+  width: 380px;
+}
+.bot-sdk-tour-tooltip-inner {
+  padding: 20px 22px;
+}
+.bot-sdk-tour-step-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4D47DC;
+  background: rgba(77,71,220,.08);
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.bot-sdk-tour-step-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1a2e;
+  line-height: 1.35;
+}
+.bot-sdk-tour-step-desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* 导航按钮组 */
+.bot-sdk-tour-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bot-sdk-tour-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all .15s;
+  font-family: inherit;
+}
+.bot-sdk-tour-btn.btn-prev {
+  background: #f5f5f5;
+  color: #555;
+  border-color: #e8e8e8;
+}
+.bot-sdk-tour-btn.btn-prev:hover:not(:disabled) { background: #e8e8e8; }
+.bot-sdk-tour-btn.btn-prev:disabled { opacity: .4; cursor: not-allowed; }
+
+.bot-sdk-tour-btn.btn-skip {
+  background: transparent;
+  color: #999;
+  margin-left: auto;
+}
+.bot-sdk-tour-btn.btn-skip:hover { color: #666; background: #f5f5f5; }
+
+.bot-sdk-tour-btn.btn-next {
+  background: #4D47DC;
+  color: #fff;
+}
+.bot-sdk-tour-btn.btn-next:hover { background: #3d38c0; }
 `
