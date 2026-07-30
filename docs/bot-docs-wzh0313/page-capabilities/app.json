@@ -1,0 +1,96 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "app",
+  "title": "应用管理",
+  "route": "/app",
+  "goal": "管理接入系统的各类应用，配置应用的代理编号、密钥、供应商归属、黑白名单以及审批回调地址",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "searchApp",
+      "label": "搜索应用",
+      "description": "在搜索框中输入关键词模糊搜索应用名称等信息",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "keywords", "label": "搜索关键词", "type": "string", "required": false }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "toggleMainLogo",
+      "label": "只看主标识应用",
+      "description": "勾选「主标识」复选框，只显示标记为主标识的应用",
+      "riskLevel": "L1",
+      "params": [],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "createApp",
+      "label": "新增应用",
+      "description": "点击「新增」按钮打开表单弹窗，填写名称、供应商、组织、代理编号、应用键、密钥、描述、系统地址、回调地址，并配置内部员工和实习生的黑/白名单",
+      "riskLevel": "L4",
+      "params": [
+        { "key": "name", "label": "应用名称", "type": "string", "required": true },
+        { "key": "source", "label": "供应商", "type": "enum", "required": true, "options": ["钉钉", "企微", "Hr-3"] },
+        { "key": "org", "label": "隶属组织", "type": "array", "required": true },
+        { "key": "agentId", "label": "代理编号", "type": "string", "required": true },
+        { "key": "appKey", "label": "应用键", "type": "string", "required": true },
+        { "key": "mainLogo", "label": "主标识", "type": "boolean", "required": false, "description": "是否设为主标识应用" }
+      ],
+      "confirmTemplate": "即将新增应用「{{name}}」，确认？",
+      "successNext": "应用出现在列表顶部"
+    },
+    {
+      "actionId": "editApp",
+      "label": "编辑应用",
+      "description": "点击表格中某一行打开编辑弹窗，修改应用配置",
+      "riskLevel": "L4",
+      "params": [],
+      "confirmTemplate": "即将修改应用配置，确认？"
+    },
+    {
+      "actionId": "deleteApp",
+      "label": "删除应用",
+      "description": "勾选表格中的应用行，点击「删除」按钮批量删除",
+      "riskLevel": "L5",
+      "params": [],
+      "confirmTemplate": "即将删除选中的应用，此操作不可逆，确认？",
+      "notes": ["不可逆操作"]
+    },
+    {
+      "actionId": "addApprovalCallback",
+      "label": "添加审批回调",
+      "description": "在编辑弹窗中点击审批回调旁的加号按钮，填写审批名称、模板号和回调地址 URL",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "templateName", "label": "审批名称", "type": "string", "required": true },
+        { "key": "templateId", "label": "审批模板号", "type": "string", "required": true },
+        { "key": "url", "label": "回调地址", "type": "array", "required": true, "description": "一个或多个回调 URL" }
+      ],
+      "confirmTemplate": "即将添加审批回调「{{templateName}}」，确认？"
+    },
+    {
+      "actionId": "configureAccessList",
+      "label": "配置访问名单",
+      "description": "在编辑弹窗中为内部员工或实习生设置黑名单/白名单，并选择适用的部门范围",
+      "riskLevel": "L4",
+      "params": [
+        { "key": "staffLoginList", "label": "内部名单类型", "type": "enum", "required": false, "options": ["黑名单", "白名单"] },
+        { "key": "staffLoginDept", "label": "内部名单部门", "type": "array", "required": false }
+      ],
+      "confirmTemplate": "即将更新应用访问名单，确认？"
+    }
+  ],
+  "commonErrors": [
+    { "error": "应用名称必填", "cause": "未填写应用名称", "solution": "在名称字段输入应用名称" },
+    { "error": "审批模板已经存在", "cause": "添加了重复的审批模板号", "solution": "使用不同的模板号，或编辑已有的审批回调" }
+  ],
+  "faq": [
+    "如何新增一个应用",
+    "怎样配置应用的审批回调",
+    "主标识是什么意思",
+    "如何设置员工访问黑/白名单",
+    "应用密钥和代理编号在哪里获取"
+  ],
+  "status": "approved"
+}

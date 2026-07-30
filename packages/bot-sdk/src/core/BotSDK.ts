@@ -5,6 +5,7 @@ import { SSEClient } from './SSEClient'
 import { AuthAPI } from '../api/AuthAPI'
 import { ChatAPI } from '../api/ChatAPI'
 import { ChatPanel } from '../ui/ChatPanel'
+import { TourOverlay } from '../ui/TourOverlay'
 import { STYLES } from '../ui/styles'
 import { nanoid } from '../utils/nanoid'
 
@@ -28,6 +29,7 @@ class BotSDKInstance {
   private panelEl: HTMLElement | null = null
   private fabEl: HTMLElement | null = null
   private sseClient: SSEClient | null = null
+  private tourOverlay: TourOverlay | null = null
   private currentMsgId: string | null = null
   private isProcessing = false
 
@@ -128,6 +130,9 @@ class BotSDKInstance {
 
   private async handleUserMessage(text: string): Promise<void> {
     if (this.isProcessing || !this.chatAPI || !this.panelInstance) return
+    // 用户发新消息时关闭已有的 Tour
+    this.tourOverlay?.destroy()
+    this.tourOverlay = null
     if (!this.sessionId) {
       await this.createNewSession()
     }
@@ -170,6 +175,7 @@ class BotSDKInstance {
         replyUrl,
         (data: any) => {
           if (!data || data.type === 'HEARTBEAT') return
+          if (data.type !== 'TEXT') console.log('[BotSDK] SSE event:', data.type, data)
 
           if (data.type === 'THINKING') {
             return
@@ -207,6 +213,34 @@ class BotSDKInstance {
                   role: 'assistant',
                   content: '好的，已取消操作。',
                 })
+              },
+            })
+            return
+          }
+
+          if (data.type === 'TOUR_GUIDE') {
+            console.log('[BotSDK] TOUR_GUIDE received:', data.flowTitle, data.steps?.length, 'steps')
+            this.panelInstance!.hideThinking(thinkingId)
+            // 销毁旧的 tour（如果存在）
+            this.tourOverlay?.destroy()
+            this.tourOverlay = new TourOverlay()
+            console.log('[BotSDK] TourOverlay created, starting...')
+            this.tourOverlay.start(data.steps, {
+              onComplete: () => {
+                this.panelInstance?.addMessage({
+                  id: nanoid(),
+                  role: 'assistant',
+                  content: '引导已完成，还有什么可以帮您的吗？',
+                })
+                this.tourOverlay = null
+              },
+              onSkip: () => {
+                this.panelInstance?.addMessage({
+                  id: nanoid(),
+                  role: 'assistant',
+                  content: '已退出引导。',
+                })
+                this.tourOverlay = null
               },
             })
             return
@@ -267,6 +301,7 @@ class BotSDKInstance {
     this.panelInstance?.setInputDisabled(false)
     this.sseClient?.close()
     this.sseClient = null
+    // 注意：不在此销毁 tourOverlay，Tour 有自己的生命周期（完成/跳过）
   }
 }
 

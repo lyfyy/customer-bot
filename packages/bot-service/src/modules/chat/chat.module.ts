@@ -7,6 +7,7 @@ import { BotSession, SessionSchema } from '../../db/session.schema'
 import { PageCapability, PageCapabilitySchema } from '../../db/page-capability.schema'
 import { AuditLog, AuditLogSchema } from '../../db/audit-log.schema'
 import { KnowledgeChunk, KnowledgeChunkSchema } from '../../db/knowledge.schema'
+import { BusinessFlow, BusinessFlowSchema } from '../../db/business-flow.schema'
 import { RedisService } from '../../common/redis.service'
 
 @Module({
@@ -17,6 +18,7 @@ import { RedisService } from '../../common/redis.service'
       { name: PageCapability.name, schema: PageCapabilitySchema },
       { name: AuditLog.name, schema: AuditLogSchema },
       { name: KnowledgeChunk.name, schema: KnowledgeChunkSchema },
+      { name: BusinessFlow.name, schema: BusinessFlowSchema },
     ]),
   ],
   controllers: [ChatController],

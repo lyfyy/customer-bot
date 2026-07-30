@@ -1,0 +1,180 @@
+{
+  "siteId": "wzh0313",
+  "flows": [
+    {
+      "flowId": "trainee-full-lifecycle",
+      "title": "实习生全生命周期管理",
+      "description": "从新增实习生到最终离职的完整管理流程",
+      "roles": ["all"],
+      "steps": [
+        {
+          "step": 1,
+          "pageId": "trainee",
+          "action": "createTrainee",
+          "title": "新增实习生",
+          "detail": "点击「新增」按钮，填写姓名、手机号、性别、部门、入职时间等必填信息后保存",
+          "nextCondition": "实习生创建成功，出现在列表中"
+        },
+        {
+          "step": 2,
+          "pageId": "trainee",
+          "action": "editTrainee",
+          "title": "完善实习生信息",
+          "detail": "如有需要，点击实习生行打开编辑弹窗，补充邮箱、身份证号、学校专业等信息",
+          "nextCondition": "信息补充完整"
+        },
+        {
+          "step": 3,
+          "pageId": "trainee",
+          "action": "uploadAvatar",
+          "title": "上传实习生头像",
+          "detail": "点击行末尾的「上传头像」链接，选择并上传头像图片",
+          "condition": "可选步骤"
+        },
+        {
+          "step": 4,
+          "pageId": "trainee",
+          "action": "filterByStatus",
+          "title": "日常管理与筛选",
+          "detail": "通过状态下拉框筛选在职/离职实习生，通过搜索框快速定位特定人员",
+          "alternative": "需批量新增时，使用「导入」功能上传 Excel 文件"
+        },
+        {
+          "step": 5,
+          "pageId": "trainee",
+          "action": "deleteTrainee",
+          "title": "实习生离职处理",
+          "detail": "实习生离职时，先修改离职时间将状态改为离职；如需彻底删除，勾选后点击「删除」",
+          "condition": "谨慎操作，删除不可逆"
+        }
+      ]
+    },
+    {
+      "flowId": "batch-import-trainees",
+      "title": "批量导入实习生",
+      "description": "通过 Excel 文件一次性导入多位实习生",
+      "roles": ["all"],
+      "steps": [
+        {
+          "step": 1,
+          "pageId": "trainee",
+          "action": "importTrainee",
+          "title": "准备 Excel 文件并导入",
+          "detail": "按模板格式准备 Excel（列顺序：姓名、英文名、证件类型、身份证号码、性别、出生日期、入职时间、学历、联系方式、学校专业、身份），点击「导入」按钮",
+          "nextCondition": "文件格式正确"
+        },
+        {
+          "step": 2,
+          "pageId": "trainee",
+          "title": "选择目标部门",
+          "detail": "在导入弹窗中选择这批实习生所属的部门",
+          "nextCondition": "部门已选择"
+        },
+        {
+          "step": 3,
+          "pageId": "trainee",
+          "title": "确认上传并检查结果",
+          "detail": "点击「确认」上传，导入完成后查看是否有异常行提示，根据提示修正后重新导入",
+          "nextCondition": "导入完成"
+        }
+      ]
+    },
+    {
+      "flowId": "app-onboarding",
+      "title": "新应用接入配置",
+      "description": "为一个新应用完成完整的接入配置",
+      "roles": ["all"],
+      "steps": [
+        {
+          "step": 1,
+          "pageId": "oa-provider",
+          "action": "createProvider",
+          "title": "注册OA提供方",
+          "detail": "在OA提供方管理中新增企业账号，填写公司名称、选择供应商类型（钉钉/企微/Hr-3）、填入企业编号和应用编号",
+          "nextCondition": "提供方注册成功",
+          "condition": "如果提供方已存在，跳过此步"
+        },
+        {
+          "step": 2,
+          "pageId": "app",
+          "action": "createApp",
+          "title": "创建应用",
+          "detail": "在应用管理中点击「新增」，填写应用名称、选择供应商和组织、填入代理编号和应用密钥",
+          "nextCondition": "应用创建成功"
+        },
+        {
+          "step": 3,
+          "pageId": "app",
+          "action": "configureAccessList",
+          "title": "配置访问名单",
+          "detail": "在编辑弹窗中为内部员工和实习生分别设置黑/白名单，并选择适用部门",
+          "condition": "可选，按需配置"
+        },
+        {
+          "step": 4,
+          "pageId": "app",
+          "action": "addApprovalCallback",
+          "title": "配置审批回调",
+          "detail": "如应用涉及审批流程，在编辑弹窗中添加审批模板名称、模板号和回调地址 URL",
+          "condition": "仅需要审批功能时配置"
+        }
+      ]
+    },
+    {
+      "flowId": "union-account-binding",
+      "title": "联合账号绑定员工",
+      "description": "将联合账号绑定到指定员工",
+      "roles": ["all"],
+      "steps": [
+        {
+          "step": 1,
+          "pageId": "union",
+          "action": "searchUnion",
+          "title": "查找联合账号",
+          "detail": "在联合账号管理页面，通过搜索框输入姓名或手机号定位目标联合账号",
+          "nextCondition": "找到目标账号"
+        },
+        {
+          "step": 2,
+          "pageId": "union",
+          "action": "bindStaff",
+          "title": "绑定员工",
+          "detail": "点击该行的「绑定」按钮，远程搜索并选择目标员工，确认保存",
+          "nextCondition": "绑定成功"
+        }
+      ]
+    },
+    {
+      "flowId": "troubleshoot-with-logs",
+      "title": "通过日志排查问题",
+      "description": "利用操作日志和消息日志定位系统问题",
+      "roles": ["all"],
+      "steps": [
+        {
+          "step": 1,
+          "pageId": "log",
+          "action": "searchByUser",
+          "title": "查看用户操作日志",
+          "detail": "在操作日志页面，输入登录人姓名查看其操作记录，确认操作是否正常执行",
+          "nextCondition": "定位到相关日志"
+        },
+        {
+          "step": 2,
+          "pageId": "log",
+          "action": "filterByApp",
+          "title": "按应用缩小范围",
+          "detail": "通过应用下拉框选择特定应用，过滤出该应用的日志",
+          "condition": "事件涉及多个应用时使用"
+        },
+        {
+          "step": 3,
+          "pageId": "message-log",
+          "action": "searchMessageLog",
+          "title": "检查消息通知状态",
+          "detail": "在消息日志页面查看消息是否已发送、对方是否已读",
+          "condition": "涉及消息通知问题时"
+        }
+      ]
+    }
+  ]
+}

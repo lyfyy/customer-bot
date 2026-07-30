@@ -1,0 +1,27 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "message-log",
+  "title": "消息日志",
+  "route": "/messageLog",
+  "goal": "查看系统发送的消息通知记录，包括发起人、消息类型、通知内容、接收人、消息状态（已读/未读）",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "searchMessageLog",
+      "label": "搜索消息",
+      "description": "在搜索框中输入关键词模糊搜索消息内容或发起人",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "keywords", "label": "搜索关键词", "type": "string", "required": false }
+      ],
+      "confirmTemplate": null
+    }
+  ],
+  "commonErrors": [],
+  "faq": [
+    "如何查看消息发送状态",
+    "未读消息是什么意思",
+    "消息日志记录了什么内容"
+  ],
+  "status": "approved"
+}

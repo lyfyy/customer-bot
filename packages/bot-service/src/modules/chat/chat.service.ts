@@ -5,6 +5,7 @@ import { BotMessage, MessageDocument } from '../../db/message.schema'
 import { BotSession, SessionDocument } from '../../db/session.schema'
 import { PageCapability, PageCapabilityDocument } from '../../db/page-capability.schema'
 import { KnowledgeChunk, KnowledgeChunkDocument } from '../../db/knowledge.schema'
+import { BusinessFlow, BusinessFlowDocument } from '../../db/business-flow.schema'
 import { BotAssistant } from '../../core/bot-assistant/BotAssistant'
 import { Retriever } from '../../core/rag/retriever'
 import { TBotSSEEvent, EBotSSEType, IBotPageContext } from '@bot/shared'
@@ -18,6 +19,7 @@ export class ChatService {
     @InjectModel(BotSession.name) private sessionModel: Model<SessionDocument>,
     @InjectModel(PageCapability.name) private pageCapabilityModel: Model<PageCapabilityDocument>,
     @InjectModel(KnowledgeChunk.name) private knowledgeChunkModel: Model<KnowledgeChunkDocument>,
+    @InjectModel(BusinessFlow.name) private businessFlowModel: Model<BusinessFlowDocument>,
   ) {}
 
   async processChatMessage(data: {
@@ -69,7 +71,7 @@ export class ChatService {
     let fullReply = ''
 
     const retriever = new Retriever(this.knowledgeChunkModel)
-    const assistant = new BotAssistant(this.pageCapabilityModel, retriever)
+    const assistant = new BotAssistant(this.pageCapabilityModel, this.businessFlowModel, retriever)
 
     await assistant.chat(
       { sessionId, siteId, userId, message, pageContext, history: historyFormatted },

@@ -1,0 +1,126 @@
+{
+  "siteId": "wzh0313",
+  "pageId": "trainee",
+  "title": "实习生管理",
+  "route": "/trainee",
+  "goal": "管理实习生的全生命周期：查询、新增、编辑、删除、导入、修改密码、修改组织、上传头像",
+  "roles": ["all"],
+  "actions": [
+    {
+      "actionId": "searchTrainee",
+      "label": "搜索实习生",
+      "description": "在页面顶部搜索框中输入关键词，按回车触发模糊搜索",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "keywords", "label": "搜索关键词", "type": "string", "required": false }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "filterByStatus",
+      "label": "按状态筛选",
+      "description": "通过状态下拉框选择「在职」或「离职」筛选实习生",
+      "riskLevel": "L1",
+      "params": [
+        { "key": "status", "label": "状态", "type": "enum", "required": false, "options": ["在职", "离职"], "description": "1=在职，2=离职" }
+      ],
+      "confirmTemplate": null
+    },
+    {
+      "actionId": "createTrainee",
+      "label": "新增实习生",
+      "description": "点击「新增」按钮打开表单弹窗，填写姓名、手机、邮箱、性别、身份证号、部门、身份、入职时间等信息后保存",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "name", "label": "姓名", "type": "string", "required": true },
+        { "key": "mobile", "label": "手机号", "type": "string", "required": true, "description": "11位手机号" },
+        { "key": "gender", "label": "性别", "type": "enum", "required": true, "options": ["男", "女"] },
+        { "key": "departments", "label": "部门", "type": "array", "required": true },
+        { "key": "entryTime", "label": "入职时间", "type": "string", "required": true },
+        { "key": "title", "label": "身份", "type": "enum", "required": false, "options": ["实习生", "共创作者"] }
+      ],
+      "confirmTemplate": "即将新增实习生「{{name}}」，确认？",
+      "successNext": "实习生出现在列表顶部"
+    },
+    {
+      "actionId": "importTrainee",
+      "label": "导入实习生",
+      "description": "点击「导入」按钮，选择部门并上传 Excel 文件（.xlsx/.xls），系统批量导入实习生数据。Excel 列顺序：姓名、英文名、证件类型、身份证号码、性别、出生日期、入职时间、学历、联系方式、学校专业、身份",
+      "riskLevel": "L4",
+      "params": [
+        { "key": "departments", "label": "部门", "type": "array", "required": true },
+        { "key": "file", "label": "Excel文件", "type": "file", "required": true, "description": "支持 .xlsx/.xls，姓名和手机号必填" }
+      ],
+      "confirmTemplate": "即将导入实习生，请确认文件和部门信息正确",
+      "successNext": "导入完成，列表刷新；如有异常行会弹出提示",
+      "notes": ["Excel 第一行必须是列名，顺序固定", "日期格式：2022/2/12", "姓名和手机号必填"]
+    },
+    {
+      "actionId": "editTrainee",
+      "label": "编辑实习生信息",
+      "description": "点击表格中某一行打开编辑弹窗，修改任意字段后保存",
+      "riskLevel": "L3",
+      "params": [],
+      "confirmTemplate": "即将修改实习生信息，确认？"
+    },
+    {
+      "actionId": "deleteTrainee",
+      "label": "删除实习生",
+      "description": "勾选表格中的实习生行，点击「删除」按钮批量删除",
+      "riskLevel": "L5",
+      "params": [],
+      "confirmTemplate": "即将删除选中的实习生，此操作不可逆，确认？",
+      "successNext": "列表刷新",
+      "notes": ["不可逆操作，建议谨慎"]
+    },
+    {
+      "actionId": "modifyPassword",
+      "label": "修改密码",
+      "description": "点击行末尾的「修改密码」链接，输入旧密码和新密码（需包含数字及大小写字母，不低于6位）",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "oldPass", "label": "旧密码", "type": "string", "required": true },
+        { "key": "newPass", "label": "新密码", "type": "string", "required": true, "description": "需包含数字及大小写字母，不低于6位" }
+      ],
+      "confirmTemplate": "即将修改该实习生的登录密码，确认？"
+    },
+    {
+      "actionId": "updateOrganization",
+      "label": "修改组织",
+      "description": "点击行末尾的「修改组织」链接，在弹出的输入框中输入组织信息",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "organization", "label": "组织名称", "type": "string", "required": true }
+      ],
+      "confirmTemplate": "即将修改组织为「{{organization}}」，确认？"
+    },
+    {
+      "actionId": "uploadAvatar",
+      "label": "上传头像",
+      "description": "点击行末尾的「上传头像」链接，选择图片文件上传",
+      "riskLevel": "L3",
+      "params": [
+        { "key": "file", "label": "图片文件", "type": "file", "required": true, "description": "支持常见图片格式" }
+      ],
+      "confirmTemplate": "即将为该实习生上传头像，确认？"
+    }
+  ],
+  "commonErrors": [
+    { "error": "请输入手机号", "cause": "手机号字段为空", "solution": "填写11位手机号" },
+    { "error": "请输入正确的手机号", "cause": "手机号格式不正确", "solution": "输入以1开头的11位数字手机号" },
+    { "error": "请选择部门", "cause": "未选择所属部门", "solution": "在部门选择器中至少选一个部门" },
+    { "error": "请选择入职时间", "cause": "入职时间字段为空", "solution": "从日期选择器中选择入职日期" },
+    { "error": "两次输入密码不一致", "cause": "新密码和确认密码不匹配", "solution": "确保两次输入相同的密码" }
+  ],
+  "faq": [
+    "如何新增一个实习生",
+    "怎么批量导入实习生",
+    "导入Excel的格式要求是什么",
+    "如何修改实习生密码",
+    "怎么给实习生上传头像",
+    "如何筛选在职/离职实习生",
+    "删除实习生后能恢复吗",
+    "黑白名单是什么意思"
+  ],
+  "status": "approved"
+}
